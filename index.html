@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosm - あなたの感情が、星空の一部になる場所。</title>
+  
+  <!-- OGPメタデータ -->
+  <meta name="description" content="Cosmは、一般的なSNSの喧騒から離れ、自分の感情を「星の光」や「匿名のささやき」として宇宙空間に解き放つ、新しい時代のコズミック・リラクゼーションSNSです。">
+  <meta property="og:title" content="Cosm - あなたの感情が、星空の一部になる場所。">
+  <meta property="og:description" content="感情を匿名で星空へ解き放ち、誰かの心と静かに共鳴する、新しい時代の癒し系コズミックSNS。">
+  <meta property="og:image" content="https://cosm-world.com/assets/cosm_ogp.png">
+  <meta property="og:url" content="https://cosm-world.com">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 3Dインタラクティブ宇宙ワープ背景 -->
+  <canvas id="cosmic-canvas"></canvas>
+
+  <!-- ヘッダー / ナビゲーション -->
+  <header class="navbar fade-in">
+    <div class="logo">
+      <span class="logo-icon">🌌</span>
+      <span class="logo-text">Cosm</span>
+    </div>
+    <a href="https://cosm-world.com" class="btn btn-nav btn-neon">アプリを起動 🚀</a>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+    
+    <!-- 1. ヒーローセクション -->
+    <section class="hero-section">
+      <div class="hero-content text-center">
+        <h1 class="hero-title fade-in delay-1">
+          あなたの感情が、<br>
+          <span class="glow-text">星空の一部</span>になる場所。
+        </h1>
+        <p class="hero-subtitle fade-in delay-2">
+          一般的なSNSの喧騒、数字の競争に疲れていませんか？<br>
+          Cosm（コズム）は、言葉にできない感情を夜空に放ち、誰かの心と静かに共鳴し合う、新しい時代のコズミック・リラクゼーションスペースです。
+        </p>
+        <div class="hero-actions fade-in delay-3">
+          <a href="https://cosm-world.com" class="btn btn-large btn-neon-premium">コズミック空間に入る 🚀</a>
+        </div>
+      </div>
+      <!-- スクロール促進インジケーター -->
+      <div class="scroll-prompt">
+        <span class="scroll-text">SCROLL TO EXPLORE</span>
+        <div class="mouse-icon">
+          <div class="wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. アプリの概要 ＆ コンセプト -->
+    <section class="concept-section section-padding">
+      <div class="container">
+        <div class="glass-card concept-card text-center scroll-fade">
+          <span class="concept-badge">CONCEPT</span>
+          <h2>比較しない、競わない、ただそこに在る静寂</h2>
+          <p>
+            Cosmには「フォロワー数」の序列や「いいね数」による優劣はありません。<br>
+            あなたが発した言葉や感情は、すべて美しい「星の光」となり、ゆっくりと宇宙空間を漂います。<br>
+            同じ波長を持つ誰かの感情と結びつき、静かに響き合う。ただそれだけの、贅沢で穏やかな時間をお届けします。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 主な機能 (美しくカード化) -->
+    <section class="features-section section-padding">
+      <div class="container">
+        <h2 class="section-title text-center scroll-fade">心と響き合う、宇宙の機能たち</h2>
+        <div class="feature-grid">
+          
+          <!-- 機能1 -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🌠</div>
+            <h3>銀河の巡回（タイムライン）</h3>
+            <p>美しいグラデーションと磨りガラスUIで設計されたタイムライン。他者との比較や競争に縛られない、静かで穏やかな日常の共有スペースです。</p>
+          </div>
+
+          <!-- 機能2 -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🌌</div>
+            <h3>星雲のささやき（匿名感情空間）</h3>
+            <p>名前すら残さず、秘めた感情を星空に放ちます。あなたのささやきは光り輝く星となり、同じような気持ちを抱える他人の星と「感情共鳴」します。</p>
+          </div>
+
+          <!-- 機能3 -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">👑</div>
+            <h3>限定テーマ（スターダスト・ピンク）</h3>
+            <p>利用規約とポリシーに隠された星の欠片を集めた者だけがアンロックできる至高のテーマ。息をのむような美しいネオン発光と、流体グラデーションが適用されます。</p>
+          </div>
+
+          <!-- 機能4 -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">💬</div>
+            <h3>星間通信（プライベートDM）</h3>
+            <p>感情共鳴した特定の誰かと、一対一で静かに心を通わせるプライベートチャットスペース。コズミックデザインに包まれたノイズのない二人の会話空間です。</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 星の声・感情共鳴シミュレータ (インタラクティブデモ) -->
+    <section class="simulator-section section-padding">
+      <div class="container">
+        <h2 class="section-title text-center scroll-fade">あなたの声を「星」にしてみる</h2>
+        <p class="section-subtitle text-center scroll-fade">今、心にある気持ちを書き込んでみてください。どのように星に昇華し、共鳴するかを今すぐ体験できます。</p>
+        
+        <div class="glass-card simulator-card scroll-fade">
+          <div class="simulator-inner">
+            <div class="input-area">
+              <textarea id="sim-text" placeholder="ここに誰にも言えない秘密、今日あったこと、今の気持ちなどをささやいてください..." maxlength="140"></textarea>
+              <div class="input-footer">
+                <span id="char-count">0 / 140</span>
+                <button id="btn-shoot" class="btn btn-neon">星へ昇華する ✨</button>
+              </div>
+            </div>
+            <!-- シミュレータ専用のミニ宇宙キャンバス -->
+            <div class="simulator-space" id="sim-space">
+              <div class="sim-placeholder">ここに生成された星たちが浮かび、響き合います...</div>
+              <canvas id="sim-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 宇宙性格タイプ別おすすめ紹介 (コズミック診断) -->
+    <section class="diagnosis-section section-padding">
+      <div class="container">
+        <h2 class="section-title text-center scroll-fade">コズミック感情診断</h2>
+        <p class="section-subtitle text-center scroll-fade">今のあなたの心のコンディションに最適な、Cosmでの過ごし方をご案内します。</p>
+        
+        <div class="glass-card diagnosis-card text-center scroll-fade">
+          <div class="diagnosis-choices" id="diagnosis-choices">
+            <button class="btn btn-choice" data-type="silent">🍵 静かに一人でリラックスしたい</button>
+            <button class="btn btn-choice" data-type="anonymous">🌌 匿名の誰かと感情を響き合わせたい</button>
+            <button class="btn btn-choice" data-type="aesthetic">🌸 美しいデザインにただ包まれたい</button>
+          </div>
+          
+          <div class="diagnosis-result" id="diagnosis-result" style="display: none;">
+            <h3 id="result-title">あなたにおすすめの過ごし方</h3>
+            <p id="result-desc"></p>
+            <div class="result-badge-container">
+              <span class="result-badge" id="result-badge"></span>
+            </div>
+            <button class="btn btn-choice-reset" id="btn-diag-reset">もう一度診断する 🔄</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 魅力ポイント ＆ 使い方 -->
+    <section class="guide-section section-padding">
+      <div class="container">
+        <div class="guide-grid">
+          
+          <!-- 使い方 -->
+          <div class="glass-card guide-card scroll-fade">
+            <h2>宇宙への旅立ち方</h2>
+            <div class="steps-list">
+              <div class="step-item">
+                <span class="step-num">01</span>
+                <div>
+                  <h4>軌道に乗る（アカウント作成）</h4>
+                  <p>メールアドレスとユーザー名を登録して、宇宙への招待状を受け取ります。</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">02</span>
+                <div>
+                  <h4>感情を解き放つ（投稿 ＆ ささやき）</h4>
+                  <p>タイムラインへの発信や、完全匿名の「ささやき」で今の想いを送り出します。</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">03</span>
+                <div>
+                  <h4>星空で共鳴する</h4>
+                  <p>誰かの言葉にそっと共鳴し合い、宇宙的なアンビエント音に癒されてください。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 魅力ポイント -->
+          <div class="glass-card guide-card scroll-fade">
+            <h2>Cosmだけの4つの約束</h2>
+            <ul class="promise-list">
+              <li>
+                <span class="promise-icon">🛡️</span>
+                <strong>完全なノイズレス設計:</strong> 広告やプロモーション、煽り運転のような議論は一切シャットアウトされています。
+              </li>
+              <li>
+                <span class="promise-icon">💆</span>
+                <strong>抜群のヒーリング体験:</strong> 心地よく揺れる星々の動きと、高品質なUI音響設計。
+              </li>
+              <li>
+                <span class="promise-icon">✨</span>
+                <strong>プレミアムデザインの探求:</strong> 隠された「星の欠片」を集めるという冒険を通じて、テーマが変化する楽しさ。
+              </li>
+              <li>
+                <span class="promise-icon">💫</span>
+                <strong>共感で繋がる緩やかな関係:</strong> フォロー・フォロワーの数字に縛られず、純粋な言葉だけで繋がれます。
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 最後のCTA -->
+    <section class="cta-bottom-section section-padding text-center">
+      <div class="container">
+        <div class="glass-card cta-bottom-card scroll-fade">
+          <h2>さあ、星空へあなたの声を放ちましょう。</h2>
+          <p>Cosmは、あなたの乗船をいつでもお待ちしています。</p>
+          <a href="https://cosm-world.com" class="btn btn-large btn-neon-premium">コズミック空間に入る 🚀</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer text-center">
+    <p>&copy; Cosm. All rights reserved.</p>
+    <!--
+    <div class="footer-links">
+      <a href="https://cosm-world.com">宇宙への扉をノックする🌌</a>
+    </div>
+    -->
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
