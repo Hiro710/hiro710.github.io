@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cosm-world.com/en">
+  <title>Cosm — Where your emotions become stars.</title>
+
+  <!-- OGP Meta -->
+  <meta name="description" content="Cosm is a cosmic relaxation space where you release your emotions as starlight and quietly resonate with others across the universe — no follower counts, no noise.">
+  <meta property="og:title" content="Cosm — Where your emotions become stars.">
+  <meta property="og:description" content="Release your emotions anonymously into the stars and quietly resonate with someone across the universe. A mindful cosmic SNS for the new era.">
+  <meta property="og:image" content="https://cosm-world.com/assets/cosm_ogp.png">
+  <meta property="og:url" content="https://cosm-world.com/en">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cosm — Where your emotions become stars.">
+  <meta name="twitter:description" content="A mindful cosmic SNS — no follower counts, no ads. Just your emotions and the stars.">
+  <meta name="twitter:image" content="https://cosm-world.com/assets/cosm_ogp.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cosm",
+    "description": "Where your emotions become stars. Release your feelings anonymously into the cosmos and resonate with others.",
+    "url": "https://cosm-world.com",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["ja", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts (non-render-blocking preload) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Generative Cosmic Starfield Background -->
+  <canvas id="cosmic-canvas"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar fade-in">
+    <div class="logo">
+      <span class="logo-icon">🌌</span>
+      <span class="logo-text">Cosm</span>
+    </div>
+    <div class="navbar-actions">
+      <!-- Language toggle -->
+      <a href="index.html" class="btn btn-lang" title="日本語に切り替え">JA</a>
+      <a href="https://cosm-world.com" class="btn btn-nav btn-neon">Launch App 🚀</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content text-center">
+        <h1 class="hero-title fade-in delay-1">
+          Where your emotions<br>
+          become <span class="glow-text">part of the stars.</span>
+        </h1>
+        <p class="hero-subtitle fade-in delay-2">
+          Tired of the noise, the numbers, and the endless comparisons?<br>
+          Cosm is a cosmic relaxation space where you release what you can't put into words,
+          and quietly resonate with someone across the universe.
+        </p>
+        <div class="hero-actions fade-in delay-3">
+          <a href="https://cosm-world.com" class="btn btn-large btn-neon-premium">Enter the Cosmic Space 🚀</a>
+          <a href="https://cosm-world.com/diagnosis" class="btn btn-large btn-outline-hero">🌠 Try the Star Diagnosis (No signup)</a>
+        </div>
+      </div>
+      <!-- Scroll indicator -->
+      <div class="scroll-prompt">
+        <span class="scroll-text">SCROLL TO EXPLORE</span>
+        <div class="mouse-icon">
+          <div class="wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Concept Section -->
+    <section class="concept-section section-padding">
+      <div class="container">
+        <div class="glass-card concept-card text-center scroll-fade">
+          <span class="concept-badge">CONCEPT</span>
+          <h2>No comparison. No competition. Just stillness.</h2>
+          <p>
+            There are no follower counts or like rankings on Cosm.<br>
+            Every word and emotion you send becomes a beautiful "star," drifting slowly through the cosmos.<br>
+            It finds someone with the same wavelength and quietly resonates. That's it —
+            a luxuriously gentle moment just for you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features -->
+    <section class="features-section section-padding">
+      <div class="container">
+        <h2 class="section-title text-center scroll-fade">Cosmic features that resonate with your soul</h2>
+        <div class="feature-grid">
+
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🌠</div>
+            <h3>Galaxy Feed (Timeline)</h3>
+            <p>A timeline designed with beautiful gradients and frosted-glass UI. A quiet, peaceful space to share your daily life — free from comparison and competition.</p>
+          </div>
+
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🌌</div>
+            <h3>Nebula Whispers (Anonymous Space)</h3>
+            <p>Release secret emotions into the stars without leaving your name. Your whisper becomes a glowing star and "emotionally resonates" with others feeling the same.</p>
+          </div>
+
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">👑</div>
+            <h3>Exclusive Theme (Stardust Pink)</h3>
+            <p>Hidden in the Terms of Service and Privacy Policy are fragments of stars. Collect them all to unlock this breathtaking neon-glow theme that only true explorers can find.</p>
+          </div>
+
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">💬</div>
+            <h3>Interstellar Comms (Private DM)</h3>
+            <p>Connect privately with someone whose emotions resonated with yours. A noise-free, beautifully designed space for one-to-one cosmic conversations.</p>
+          </div>
+
+          <!-- Feature 5: Cosmic Personality Diagnosis -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🌠</div>
+            <h3>Cosmic Personality Diagnosis (Constellation Type)</h3>
+            <p>Answer a few questions to uncover your cosmic constellation type from 4 unique star archetypes. Save your result as a shareable card image — no signup required to get started.</p>
+          </div>
+
+          <!-- Feature 6: Celestial Soundscape -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🎵</div>
+            <h3>Celestial Soundscape (Cosmic Ambient)</h3>
+            <p>High-quality cosmic audio that shifts and breathes in response to your emotional resonance and actions. A healing experience no other SNS offers — like a live ambient performance designed for the stars.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Emotion Resonance Simulator -->
+    <section class="simulator-section section-padding">
+      <div class="container">
+        <h2 class="section-title text-center scroll-fade">Turn your voice into a "star"</h2>
+        <p class="section-subtitle text-center scroll-fade">Write what's on your mind right now. See how it becomes a star and resonates across the cosmos.</p>
+
+        <div class="glass-card simulator-card scroll-fade">
+          <div class="simulator-inner">
+            <div class="input-area">
+              <textarea id="sim-text" placeholder="Whisper something here — a secret, how you're feeling, or anything you can't say out loud..." maxlength="140"></textarea>
+              <div class="input-footer">
+                <span id="char-count">0 / 140</span>
+                <button id="btn-shoot" class="btn btn-neon">Send to the stars ✨</button>
+              </div>
+              <!-- ① Emotion card save UI (shown after submission) -->
+              <div class="card-export-area" id="card-export-area" style="display:none;">
+                <p class="card-export-hint">✨ Your emotion became a star! Share your card:</p>
+                <div class="card-export-buttons">
+                  <button id="btn-save-card" class="btn btn-neon-save">📱 Save Card</button>
+                  <button id="btn-share-x" class="btn btn-share-x">🐦 Share on X</button>
+                </div>
+              </div>
+            </div>
+            <!-- Mini cosmic canvas -->
+            <div class="simulator-space" id="sim-space">
+              <div class="sim-placeholder">Stars will float and resonate here...</div>
+              <canvas id="sim-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Cosmic Personality Quiz -->
+    <section class="diagnosis-section section-padding">
+      <div class="container">
+        <h2 class="section-title text-center scroll-fade">Cosmic Emotion Quiz</h2>
+        <p class="section-subtitle text-center scroll-fade">Find out the best way to experience Cosm based on how you're feeling right now.</p>
+
+        <div class="glass-card diagnosis-card text-center scroll-fade">
+          <div class="diagnosis-choices" id="diagnosis-choices">
+            <button class="btn btn-choice" data-type="silent">🍵 I want to quietly relax on my own</button>
+            <button class="btn btn-choice" data-type="anonymous">🌌 I want to resonate anonymously with someone</button>
+            <button class="btn btn-choice" data-type="aesthetic">🌸 I just want to be surrounded by beautiful design</button>
+          </div>
+
+          <div class="diagnosis-result" id="diagnosis-result" style="display: none;">
+            <h3 id="result-title">Our recommendation for you</h3>
+            <p id="result-desc"></p>
+            <div class="result-badge-container">
+              <span class="result-badge" id="result-badge"></span>
+            </div>
+            <!-- ② Diagnosis card share UI -->
+            <div class="diag-share-area">
+              <button id="btn-diag-save-card" class="btn btn-neon-save">📱 Save Result as Card</button>
+              <button id="btn-diag-share-x" class="btn btn-share-x">🐦 Share on X (Twitter)</button>
+            </div>
+            <!-- App CTA -->
+            <a href="https://cosm-world.com" class="btn btn-neon" id="btn-diag-cta" style="display:inline-block; margin-bottom: 12px; width: 100%;">
+              🚀 Experience Cosm Now
+            </a>
+            <button class="btn btn-choice-reset" id="btn-diag-reset">Take the quiz again 🔄</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How It Works & Promises -->
+    <section class="guide-section section-padding">
+      <div class="container">
+        <div class="guide-grid">
+
+          <!-- How to start -->
+          <div class="glass-card guide-card scroll-fade">
+            <h2>How to begin your journey</h2>
+            <div class="steps-list">
+              <div class="step-item">
+                <span class="step-num">01</span>
+                <div>
+                  <h4>Enter Orbit (Create Account)</h4>
+                  <p>Register with your email and a username to receive your invitation into the cosmos.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">02</span>
+                <div>
+                  <h4>Release Your Emotions (Post & Whisper)</h4>
+                  <p>Share to the timeline or send a fully anonymous whisper to let out what's inside.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">03</span>
+                <div>
+                  <h4>Resonate Across the Stars</h4>
+                  <p>Gently resonate with someone else's words and let the cosmic ambient sounds heal you.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Promises -->
+          <div class="glass-card guide-card scroll-fade">
+            <h2>Cosm's 4 promises</h2>
+            <ul class="promise-list">
+              <li>
+                <span class="promise-icon">🛡️</span>
+                <strong>Completely noise-free:</strong> No ads, no promotions, no toxic arguments. Ever.
+              </li>
+              <li>
+                <span class="promise-icon">💆</span>
+                <strong>A true healing experience:</strong> Gently moving stars and carefully crafted UI soundscapes.
+              </li>
+              <li>
+                <span class="promise-icon">✨</span>
+                <strong>A premium design adventure:</strong> Hidden "star fragments" to collect that unlock breathtaking exclusive themes.
+              </li>
+              <li>
+                <span class="promise-icon">💫</span>
+                <strong>Gentle connections through empathy:</strong> Connect through pure words alone, free from follower counts and social pressure.
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final CTA -->
+    <section class="cta-bottom-section section-padding text-center">
+      <div class="container">
+        <div class="glass-card cta-bottom-card scroll-fade">
+          <h2>Ready to send your voice to the stars?</h2>
+          <p>Cosm is waiting for you to come aboard. No pressure. Just peace.</p>
+          <a href="https://cosm-world.com" class="btn btn-large btn-neon-premium">Enter the Cosmic Space 🚀</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer text-center">
+    <p>&copy; 2025 Cosm. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://cosm-world.com/terms" target="_blank" rel="noopener">Terms of Service</a>
+      <a href="https://cosm-world.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://cosm-world.com" target="_blank" rel="noopener">🌌 Launch App</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+
+  <!-- English locale override for card export functions -->
+  <script>
+    // en.html では lang="en" でカード生成・X共有テキストを上書き
+    document.addEventListener("DOMContentLoaded", () => {
+      // シミュレータ: placeholder テキストはHTMLで対応済み
+
+      // X共有テキスト（英語版）
+      const btnShareX = document.getElementById("btn-share-x");
+      if (btnShareX) {
+        btnShareX.replaceWith(btnShareX.cloneNode(true)); // イベント解除
+        const newBtnShareX = document.getElementById("btn-share-x");
+        if (newBtnShareX) {
+          newBtnShareX.addEventListener("click", () => {
+            const exportArea = document.getElementById("card-export-area");
+            const text = exportArea?.dataset.lastText || "";
+            const truncated = text.length > 60 ? text.slice(0, 57) + "..." : text;
+            const shareText = `"${truncated}"\nSent a whisper to the stars. 🌌\nTry it at cosm-world.com\n#Cosm #CosmicWhisper`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
+          });
+        }
+      }
+
+      // カード保存（英語版フォント対応）
+      const btnSaveCard = document.getElementById("btn-save-card");
+      if (btnSaveCard) {
+        btnSaveCard.replaceWith(btnSaveCard.cloneNode(true));
+        const newBtn = document.getElementById("btn-save-card");
+        if (newBtn) {
+          newBtn.addEventListener("click", () => {
+            const exportArea = document.getElementById("card-export-area");
+            const text = exportArea?.dataset.lastText || "";
+            const color = exportArea?.dataset.lastColor || "#ff53b7";
+            if (text) exportEmotionCard(text, color, "en");
+          });
+        }
+      }
+
+      // 診断カード保存（英語版）
+      const btnDiagSave = document.getElementById("btn-diag-save-card");
+      if (btnDiagSave) {
+        btnDiagSave.replaceWith(btnDiagSave.cloneNode(true));
+        const newDiagBtn = document.getElementById("btn-diag-save-card");
+        if (newDiagBtn) {
+          newDiagBtn.addEventListener("click", () => {
+            // EN 版の診断データに英語テキストを使う
+            const resultTitle = document.getElementById("result-title")?.textContent || "";
+            const resultDesc = document.getElementById("result-desc")?.textContent || "";
+            const resultBadge = document.getElementById("result-badge")?.textContent || "";
+            exportDiagnosisCard({ title: resultTitle, desc: resultDesc, badge: resultBadge }, "en");
+          });
+        }
+      }
+
+      // 診断X共有（英語版）
+      const btnDiagX = document.getElementById("btn-diag-share-x");
+      if (btnDiagX) {
+        btnDiagX.replaceWith(btnDiagX.cloneNode(true));
+        const newDiagX = document.getElementById("btn-diag-share-x");
+        if (newDiagX) {
+          newDiagX.addEventListener("click", () => {
+            const title = document.getElementById("result-title")?.textContent || "";
+            const badge = document.getElementById("result-badge")?.textContent || "";
+            const shareText = `[Cosm Cosmic Diagnosis]\n🌌 "${title}"\n${badge}\n\nTake the quiz 👉 cosm-world.com/diagnosis\n#Cosm #CosmicDiagnosis`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
+          });
+        }
+      }
+    });
+
+    // EN版の診断データ（英語）
+    const EN_DIAGNOSIS_DATA = {
+      silent: {
+        title: "The Cosmic Solo — Stargazer of Silence",
+        desc: "Right now, you want to escape the noise and sink into quiet, beautiful time. Browse the Galaxy Feed slowly, let the ambient cosmic sounds wash over you. This is your moment.",
+        badge: "🍵 Galaxy Feed → Deep Relaxation Recommended"
+      },
+      anonymous: {
+        title: "The Nebula Messenger — Echo of the Stars",
+        desc: "There's something in your heart you can't quite say out loud. Send it anonymously into the Nebula Whisper space. Watch it become a star and resonate with someone feeling the same way.",
+        badge: "🌌 Nebula Whispers → Emotional Resonance Recommended"
+      },
+      aesthetic: {
+        title: "The Stardust Collector",
+        desc: "Your senses are craving beauty. Hunt for the hidden 'star fragments' inside Cosm's Terms and Privacy Policy. Unlock the breathtaking Stardust Pink theme — neon glow, fluid gradients, pure art.",
+        badge: "🌸 Secret Fragment Hunt → Exclusive Theme Unlock Recommended"
+      }
+    };
+
+    // EN版診断の選択肢をインターセプト
+    document.addEventListener("DOMContentLoaded", () => {
+      const choicesContainer = document.getElementById("diagnosis-choices");
+      const resultContainer = document.getElementById("diagnosis-result");
+      const resultTitle = document.getElementById("result-title");
+      const resultDesc = document.getElementById("result-desc");
+      const resultBadge = document.getElementById("result-badge");
+
+      if (choicesContainer) {
+        choicesContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".btn-choice");
+          if (!btn) return;
+          const type = btn.getAttribute("data-type");
+          const data = EN_DIAGNOSIS_DATA[type];
+          if (data && resultTitle && resultDesc && resultBadge && resultContainer) {
+            resultTitle.textContent = data.title;
+            resultDesc.textContent = data.desc;
+            resultBadge.textContent = data.badge;
+            choicesContainer.style.display = "none";
+            resultContainer.style.display = "block";
+          }
+        });
+      }
+
+      const btnReset = document.getElementById("btn-diag-reset");
+      if (btnReset && resultContainer && choicesContainer) {
+        btnReset.addEventListener("click", () => {
+          resultContainer.style.display = "none";
+          choicesContainer.style.display = "flex";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

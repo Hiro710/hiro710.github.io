@@ -79,10 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
         isSleeping = true;
       }
 
-      // 非表示またはスリープ時は処理を休止してデバイスを保護
+      // 非表示またはスリープ時は rAF を再キューにせずループを停止（ウェイクアップ時に再起動）
       if (document.hidden || isSleeping) {
-        animationFrameId = requestAnimationFrame(drawStarfield);
-        return;
+        animationFrameId = null;
+        return; // rAFを呼び出さない → CPUロードがほぼゼロに落ちる
       }
 
       const width = window.innerWidth;
@@ -187,8 +187,19 @@ document.addEventListener("DOMContentLoaded", () => {
       lastUserActivity = Date.now();
       if (isSleeping) {
         isSleeping = false;
+        // rAFループが停まっている場合は再起動する
+        if (!animationFrameId) {
+          drawStarfield();
+        }
       }
     };
+
+    // document.hidden 変化時にも再起動する
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !animationFrameId) {
+        wakeUp();
+      }
+    });
 
     // イベント登録
     window.addEventListener("resize", resizeCanvas);
@@ -256,13 +267,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let simWidth = simSpace.clientWidth;
     let simHeight = simSpace.clientHeight;
     
-    // 初期ささやき（浮遊星）の配置
-    const defaultWhisperStars = [
-      { text: "うまく言えないけど寂しいな", x: 100, y: 80, vx: 0.05, vy: -0.04, r: 2.2, color: "#ff53b7" },
-      { text: "明日もなんとか乗り切ろう", x: 280, y: 180, vx: -0.03, vy: 0.05, r: 2.5, color: "#00f2fe" },
-      { text: "星空がとても綺麗だね", x: 150, y: 220, vx: 0.04, vy: 0.03, r: 3.0, color: "#bd2bf6" },
-      { text: "誰かに届きますように", x: 380, y: 90, vx: -0.05, vy: -0.03, r: 2.0, color: "#ffd700" }
+    // ページ言語を検出（en.html は <html lang="en">、index.html は <html lang="ja">）
+    const isEnglish = document.documentElement.lang === "en";
+
+    // 初期ささやき（浮遊星）— 言語別に切り替え
+    const defaultWhisperStars = isEnglish ? [
+      { text: "I can't quite explain it, but I feel lonely", x: 100, y: 80,  vx:  0.05, vy: -0.04, r: 2.2, color: "#ff53b7" },
+      { text: "I'll make it through tomorrow too",           x: 280, y: 180, vx: -0.03, vy:  0.05, r: 2.5, color: "#00f2fe" },
+      { text: "The starry sky is so beautiful tonight",      x: 150, y: 220, vx:  0.04, vy:  0.03, r: 3.0, color: "#bd2bf6" },
+      { text: "I hope this reaches someone",                 x: 380, y: 90,  vx: -0.05, vy: -0.03, r: 2.0, color: "#ffd700" }
+    ] : [
+      { text: "うまく言えないけど寂しいな", x: 100, y: 80,  vx:  0.05, vy: -0.04, r: 2.2, color: "#ff53b7" },
+      { text: "明日もなんとか乗り切ろう",   x: 280, y: 180, vx: -0.03, vy:  0.05, r: 2.5, color: "#00f2fe" },
+      { text: "星空がとても綺麗だね",        x: 150, y: 220, vx:  0.04, vy:  0.03, r: 3.0, color: "#bd2bf6" },
+      { text: "誰かに届きますように",        x: 380, y: 90,  vx: -0.05, vy: -0.03, r: 2.0, color: "#ffd700" }
     ];
+
 
     const resizeSimCanvas = () => {
       simWidth = simSpace.clientWidth;
@@ -391,6 +411,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       starsList.push(newStar);
       
+      // ① カード保存UIを表示する（最後に入力したテキスト・カラーを保持）
+      const exportArea = document.getElementById("card-export-area");
+      if (exportArea) {
+        exportArea.style.display = "block";
+        exportArea.dataset.lastText = text;
+        exportArea.dataset.lastColor = newStar.color;
+      }
+      
       // テキストクリア
       textInput.value = "";
       charCount.textContent = "0 / 140";
@@ -401,6 +429,29 @@ document.addEventListener("DOMContentLoaded", () => {
         btnShoot.style.transform = "none";
       }, 100);
     });
+
+    // ① カードを保存ボタン
+    const btnSaveCard = document.getElementById("btn-save-card");
+    if (btnSaveCard) {
+      btnSaveCard.addEventListener("click", () => {
+        const exportArea = document.getElementById("card-export-area");
+        const text = exportArea?.dataset.lastText || "";
+        const color = exportArea?.dataset.lastColor || "#ff53b7";
+        if (text) exportEmotionCard(text, color, "ja");
+      });
+    }
+
+    // ① X共有ボタン（シミュレータ）
+    const btnShareX = document.getElementById("btn-share-x");
+    if (btnShareX) {
+      btnShareX.addEventListener("click", () => {
+        const exportArea = document.getElementById("card-export-area");
+        const text = exportArea?.dataset.lastText || "";
+        const truncated = text.length > 60 ? text.slice(0, 57) + "..." : text;
+        const shareText = `「${truncated}」\n星空にささやきました。🌌\ncosm-world.com で体験\n#Cosm #星雲のささやき`;
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -431,6 +482,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // 現在の診断データを保持（カード生成用）
+  let currentDiagData = null;
+
   if (choicesContainer && resultContainer && btnReset) {
     choicesContainer.addEventListener("click", (e) => {
       const btn = e.target.closest(".btn-choice");
@@ -444,6 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
         resultTitle.textContent = data.title;
         resultDesc.textContent = data.desc;
         resultBadge.textContent = data.badge;
+        currentDiagData = data; // カード生成用に保持
 
         // 表示のフェードイン切り替え
         choicesContainer.style.display = "none";
@@ -454,7 +509,26 @@ document.addEventListener("DOMContentLoaded", () => {
     btnReset.addEventListener("click", () => {
       resultContainer.style.display = "none";
       choicesContainer.style.display = "flex";
+      currentDiagData = null;
     });
+
+    // ② 診断カード保存ボタン
+    const btnDiagSaveCard = document.getElementById("btn-diag-save-card");
+    if (btnDiagSaveCard) {
+      btnDiagSaveCard.addEventListener("click", () => {
+        if (currentDiagData) exportDiagnosisCard(currentDiagData, "ja");
+      });
+    }
+
+    // ② 診断X共有ボタン
+    const btnDiagShareX = document.getElementById("btn-diag-share-x");
+    if (btnDiagShareX) {
+      btnDiagShareX.addEventListener("click", () => {
+        if (!currentDiagData) return;
+        const shareText = `【コズミック感情診断】\n🌌「${currentDiagData.title}」\n${currentDiagData.badge}\n\nあなたも診断してみる👉 cosm-world.com/diagnosis\n#Cosm #コズミック診断 #星座診断`;
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -493,3 +567,304 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+
+/* ==========================================================================
+   ① 感情カード画像生成 (Canvas 9:16 バイラルカード)
+   ユーザーがシミュレータで入力した感情を、SNSシェア用カード画像に変換する
+   ========================================================================== */
+
+/**
+ * テキストを Canvas 上で自動折り返して描画するヘルパー
+ * @param {CanvasRenderingContext2D} ctx
+ * @param {string} text
+ * @param {number} x - 中央X座標
+ * @param {number} y - 開始Y座標
+ * @param {number} maxWidth
+ * @param {number} lineHeight
+ * @returns {number} 最終Y座標
+ */
+const canvasWrapText = (ctx, text, x, y, maxWidth, lineHeight) => {
+  const words = text.split("");
+  let line = "";
+  let currentY = y;
+
+  // 日本語は文字単位で折り返す
+  const isJapanese = /[\u3040-\u30ff\u4e00-\u9faf]/.test(text);
+
+  if (isJapanese) {
+    for (let i = 0; i < text.length; i++) {
+      const testLine = line + text[i];
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, currentY);
+        line = text[i];
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+  } else {
+    const wordArr = text.split(" ");
+    for (let i = 0; i < wordArr.length; i++) {
+      const testLine = line + (line ? " " : "") + wordArr[i];
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, currentY);
+        line = wordArr[i];
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+  }
+  if (line) ctx.fillText(line, x, currentY);
+  return currentY;
+};
+
+/**
+ * Canvas に丸角矩形を描画するヘルパー
+ */
+const canvasRoundRect = (ctx, x, y, w, h, r) => {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+};
+
+/**
+ * ランダムな星屑を Canvas に描画するヘルパー
+ */
+const drawCardStars = (ctx, w, h, count = 220) => {
+  for (let i = 0; i < count; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const r = Math.random() * 1.5;
+    const alpha = 0.2 + Math.random() * 0.7;
+    const colors = ["255,255,255", "255,83,183", "0,242,254", "189,43,246", "255,215,0"];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${color},${alpha})`;
+    ctx.fill();
+  }
+};
+
+/**
+ * ① 感情カード (9:16) を Canvas で生成し PNG としてダウンロード
+ * @param {string} emotionText - ユーザーが入力した感情テキスト
+ * @param {string} starColor   - 星の色 (#hex)
+ * @param {string} lang        - "ja" | "en"
+ */
+const exportEmotionCard = (emotionText, starColor = "#ff53b7", lang = "ja") => {
+  const W = 1080, H = 1920;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // --- 背景 ---
+  const bg = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, H * 0.75);
+  bg.addColorStop(0, "#1e0840");
+  bg.addColorStop(0.5, "#0d041a");
+  bg.addColorStop(1, "#030107");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // --- 星屑 ---
+  drawCardStars(ctx, W, H, 250);
+
+  // --- 星雲オーラ ---
+  const nebula = ctx.createRadialGradient(W * 0.7, H * 0.3, 0, W * 0.7, H * 0.3, W * 0.55);
+  nebula.addColorStop(0, "rgba(255,83,183,0.12)");
+  nebula.addColorStop(0.5, "rgba(189,43,246,0.06)");
+  nebula.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalCompositeOperation = "screen";
+  ctx.fillStyle = nebula;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "source-over";
+
+  // --- ロゴ ---
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(255,255,255,0.9)";
+  ctx.font = "bold 68px Outfit, sans-serif";
+  ctx.fillText("🌌 Cosm", W / 2, 160);
+
+  // --- サブタイトル ---
+  ctx.fillStyle = "rgba(163,156,180,0.8)";
+  ctx.font = "36px sans-serif";
+  const subtitle = lang === "ja" ? "星空に放った感情のかけら" : "A whisper sent to the stars";
+  ctx.fillText(subtitle, W / 2, 230);
+
+  // --- カード枠 (グラスモーフィズム風) ---
+  const cardX = 80, cardY = 680, cardW = W - 160, cardH = 560, cardR = 48;
+  canvasRoundRect(ctx, cardX, cardY, cardW, cardH, cardR);
+  ctx.fillStyle = "rgba(18,6,31,0.72)";
+  ctx.fill();
+  ctx.strokeStyle = starColor + "88";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // --- 発光ドット ---
+  ctx.save();
+  ctx.shadowBlur = 60;
+  ctx.shadowColor = starColor;
+  ctx.beginPath();
+  ctx.arc(W / 2, cardY - 28, 22, 0, Math.PI * 2);
+  ctx.fillStyle = starColor;
+  ctx.fill();
+  ctx.restore();
+
+  // --- 引用符 ---
+  ctx.fillStyle = "rgba(255,83,183,0.4)";
+  ctx.font = "bold 120px serif";
+  ctx.fillText("\u201C", cardX + 52, cardY + 110);
+
+  // --- 感情テキスト ---
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 52px sans-serif";
+  ctx.textAlign = "center";
+  canvasWrapText(ctx, emotionText, W / 2, cardY + 200, cardW - 120, 72);
+
+  // --- 星雲共鳴ライン ---
+  ctx.strokeStyle = "rgba(255,83,183,0.25)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cardX + 60, cardY + cardH - 80);
+  ctx.lineTo(cardX + cardW - 60, cardY + cardH - 80);
+  ctx.stroke();
+
+  // --- URL + ハッシュタグ ---
+  ctx.fillStyle = "rgba(163,156,180,0.65)";
+  ctx.font = "36px Outfit, sans-serif";
+  ctx.fillText("cosm-world.com", W / 2, H - 180);
+
+  ctx.fillStyle = "rgba(255,83,183,0.8)";
+  ctx.font = "bold 38px sans-serif";
+  const hashtag = lang === "ja" ? "#Cosm  #星雲のささやき" : "#Cosm  #CosmicWhisper";
+  ctx.fillText(hashtag, W / 2, H - 110);
+
+  // --- ダウンロード ---
+  const link = document.createElement("a");
+  link.download = "cosm-emotion-card.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+};
+
+/* ==========================================================================
+   ② 診断結果カード画像生成 (Canvas 9:16)
+   診断結果をバイラルシェア用カードとして書き出す（動的OGP代替）
+   ========================================================================== */
+
+/**
+ * ② 診断結果カード (9:16) を Canvas で生成し PNG としてダウンロード
+ * @param {{ title: string, desc: string, badge: string }} diagData
+ * @param {string} lang - "ja" | "en"
+ */
+const exportDiagnosisCard = (diagData, lang = "ja") => {
+  const W = 1080, H = 1920;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // --- 背景 (紫系グラデーション — 診断カードはパープル基調) ---
+  const bg = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, H * 0.7);
+  bg.addColorStop(0, "#1a0535");
+  bg.addColorStop(0.5, "#0d0220");
+  bg.addColorStop(1, "#030107");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // --- 星屑 ---
+  drawCardStars(ctx, W, H, 280);
+
+  // --- 星雲オーラ (紫) ---
+  const nebula = ctx.createRadialGradient(W * 0.3, H * 0.35, 0, W * 0.3, H * 0.35, W * 0.65);
+  nebula.addColorStop(0, "rgba(189,43,246,0.18)");
+  nebula.addColorStop(0.6, "rgba(255,83,183,0.06)");
+  nebula.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalCompositeOperation = "screen";
+  ctx.fillStyle = nebula;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "source-over";
+
+  // --- ヘッダー ---
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 68px Outfit, sans-serif";
+  ctx.fillText("🌌 Cosm", W / 2, 155);
+
+  ctx.fillStyle = "rgba(189,43,246,0.9)";
+  ctx.font = "bold 38px sans-serif";
+  const heading = lang === "ja" ? "コズミック感情診断" : "Cosmic Personality Diagnosis";
+  ctx.fillText(heading, W / 2, 225);
+
+  // --- 診断タイプカード ---
+  const cardX = 60, cardY = 600, cardW = W - 120, cardH = 660, cardR = 52;
+  canvasRoundRect(ctx, cardX, cardY, cardW, cardH, cardR);
+  ctx.fillStyle = "rgba(20,6,40,0.78)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(189,43,246,0.5)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // --- 星のアイコン ---
+  ctx.save();
+  ctx.shadowBlur = 80;
+  ctx.shadowColor = "#bd2bf6";
+  ctx.font = "110px sans-serif";
+  ctx.fillText("✨", W / 2, cardY + 130);
+  ctx.restore();
+
+  // --- タイトル ---
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 56px sans-serif";
+  const lastY = canvasWrapText(ctx, diagData.title, W / 2, cardY + 240, cardW - 100, 74);
+
+  // --- 区切りライン ---
+  ctx.strokeStyle = "rgba(189,43,246,0.3)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cardX + 80, lastY + 55);
+  ctx.lineTo(cardX + cardW - 80, lastY + 55);
+  ctx.stroke();
+
+  // --- 説明文 ---
+  ctx.fillStyle = "rgba(163,156,180,0.85)";
+  ctx.font = "36px sans-serif";
+  canvasWrapText(ctx, diagData.desc, W / 2, lastY + 110, cardW - 120, 56);
+
+  // --- バッジ ---
+  const badgeY = cardY + cardH - 80;
+  ctx.fillStyle = "rgba(255,83,183,0.15)";
+  canvasRoundRect(ctx, cardX + 80, badgeY - 44, cardW - 160, 60, 30);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,83,183,0.45)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = "#ff53b7";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText(diagData.badge, W / 2, badgeY);
+
+  // --- フッター ---
+  ctx.fillStyle = "rgba(163,156,180,0.6)";
+  ctx.font = "36px Outfit, sans-serif";
+  ctx.fillText("cosm-world.com/diagnosis", W / 2, H - 180);
+
+  ctx.fillStyle = "rgba(189,43,246,0.85)";
+  ctx.font = "bold 38px sans-serif";
+  const tag = lang === "ja" ? "#Cosm  #コズミック診断  #星座" : "#Cosm  #CosmicDiagnosis";
+  ctx.fillText(tag, W / 2, H - 110);
+
+  // --- ダウンロード ---
+  const link = document.createElement("a");
+  link.download = "cosm-diagnosis-card.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+};
+

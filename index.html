@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cosm-world.com">
   <title>Cosm - あなたの感情が、星空の一部になる場所。</title>
   
   <!-- OGPメタデータ -->
@@ -11,12 +13,41 @@
   <meta property="og:description" content="感情を匿名で星空へ解き放ち、誰かの心と静かに共鳴する、新しい時代の癒し系コズミックSNS。">
   <meta property="og:image" content="https://cosm-world.com/assets/cosm_ogp.png">
   <meta property="og:url" content="https://cosm-world.com">
+  <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cosm - あなたの感情が、星空の一部になる場所。">
+  <meta name="twitter:description" content="感情を匿名で星空へ解き放ち、誰かの心と静かに共鳴する、新しい時代の癒し系コズミックSNS。">
+  <meta name="twitter:image" content="https://cosm-world.com/assets/cosm_ogp.png">
 
-  <!-- Google Fonts & FontAwesome -->
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- 構造化データ (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cosm",
+    "description": "あなたの感情が、星空の一部になる場所。感情を匿名で星空へ解き放ち、誰かの心と静かに共鳴する宇宙風SNS。",
+    "url": "https://cosm-world.com",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts (非レンダーブロッキングのpreload読み込み) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </noscript>
   
   <link rel="stylesheet" href="style.css">
 </head>
@@ -31,7 +62,11 @@
       <span class="logo-icon">🌌</span>
       <span class="logo-text">Cosm</span>
     </div>
-    <a href="https://cosm-world.com" class="btn btn-nav btn-neon">アプリを起動 🚀</a>
+    <div class="navbar-actions">
+      <!-- 言語切り替えトグル -->
+      <a href="en.html" class="btn btn-lang" title="Switch to English">EN</a>
+      <a href="https://cosm-world.com" class="btn btn-nav btn-neon">アプリを起動 🚀</a>
+    </div>
   </header>
 
   <!-- メインコンテンツ -->
@@ -50,6 +85,7 @@
         </p>
         <div class="hero-actions fade-in delay-3">
           <a href="https://cosm-world.com" class="btn btn-large btn-neon-premium">コズミック空間に入る 🚀</a>
+          <a href="https://cosm-world.com/diagnosis" class="btn btn-large btn-outline-hero">🌠 まずは星座診断を体験（登録不要）</a>
         </div>
       </div>
       <!-- スクロール促進インジケーター -->
@@ -110,6 +146,20 @@
             <p>感情共鳴した特定の誰かと、一対一で静かに心を通わせるプライベートチャットスペース。コズミックデザインに包まれたノイズのない二人の会話空間です。</p>
           </div>
 
+          <!-- 機能5：コズミック感情診断 -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🌠</div>
+            <h3>コズミック感情診断（星座タイプ）</h3>
+            <p>心のコンディションを数問の質問から分析し、宇宙の4つの星座タイプに分類。診断結果は画像カードとして保存・SNS共有でき、登録不要のお試し体験からすぐに始められます。</p>
+          </div>
+
+          <!-- 機能6：宇宙アンビエントサウンド -->
+          <div class="glass-card feature-card scroll-fade">
+            <div class="feature-icon">🎵</div>
+            <h3>天体音響（宇宙アンビエント）</h3>
+            <p>感情共鳴や操作に連動して変化する高品質な宇宙音響。深夜に耳を傾けた時に心に染み渡る、他のSNSにないヒーリング体験。可聴環境に対応したライブ演奏感をお届けします。</p>
+          </div>
+
         </div>
       </div>
     </section>
@@ -127,6 +177,14 @@
               <div class="input-footer">
                 <span id="char-count">0 / 140</span>
                 <button id="btn-shoot" class="btn btn-neon">星へ昇華する ✨</button>
+              </div>
+              <!-- ① 感情カード保存UI（投稿後に表示） -->
+              <div class="card-export-area" id="card-export-area" style="display:none;">
+                <p class="card-export-hint">✨ 感情が星になりました！カード画像で共有しましょう</p>
+                <div class="card-export-buttons">
+                  <button id="btn-save-card" class="btn btn-neon-save">📱 カードを保存</button>
+                  <button id="btn-share-x" class="btn btn-share-x">🐦 Xに共有</button>
+                </div>
               </div>
             </div>
             <!-- シミュレータ専用のミニ宇宙キャンバス -->
@@ -158,6 +216,15 @@
             <div class="result-badge-container">
               <span class="result-badge" id="result-badge"></span>
             </div>
+            <!-- ② 診断結果カード共有UI -->
+            <div class="diag-share-area">
+              <button id="btn-diag-save-card" class="btn btn-neon-save">📱 診断結果をカード画像で保存</button>
+              <button id="btn-diag-share-x" class="btn btn-share-x">🐦 X(旧Twitter)に結果を共有</button>
+            </div>
+            <!-- アプリへのCTA -->
+            <a href="https://cosm-world.com" class="btn btn-neon" id="btn-diag-cta" style="display:inline-block; margin-bottom: 12px; width: 100%;">
+              🚀 Cosmで今すぐ体験する
+            </a>
             <button class="btn btn-choice-reset" id="btn-diag-reset">もう一度診断する 🔄</button>
           </div>
         </div>
@@ -239,14 +306,14 @@
 
   <!-- フッター -->
   <footer class="footer text-center">
-    <p>&copy; Cosm. All rights reserved.</p>
-    <!--
+    <p>&copy; 2025 Cosm. All rights reserved.</p>
     <div class="footer-links">
-      <a href="https://cosm-world.com">宇宙への扉をノックする🌌</a>
+      <a href="https://cosm-world.com/terms" target="_blank" rel="noopener">利用規約</a>
+      <a href="https://cosm-world.com/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>
+      <a href="https://cosm-world.com" target="_blank" rel="noopener">🌌 アプリを起動</a>
     </div>
-    -->
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

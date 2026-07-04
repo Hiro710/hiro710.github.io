@@ -6,6 +6,9 @@
 :root {
   --color-bg-base: #05010a;
   --color-text-main: #fff2f9;
+  /* 本文用：背景に対しコントラスト比 4.5:1 以上を確保 */
+  --color-text-body: #d4cfe8;
+  /* 副次的なメタデータ・バッジ等の小さいテキストに限定 */
   --color-text-muted: #a39cb4;
   --color-neon-pink: #ff53b7;
   --color-neon-cyan: #00f2fe;
@@ -160,10 +163,12 @@ body {
 
 .hero-subtitle {
   font-size: 18px;
-  color: var(--color-text-muted);
-  max-w: 750px;
+  /* body用高コントラストカラーに変更し読みやすさを向上 */
+  color: var(--color-text-body);
+  max-width: 750px;
   margin: 0 auto 40px auto;
-  font-weight: 300;
+  font-weight: 400;
+  line-height: 1.75;
 }
 
 /* 6. ボタンシステム */
@@ -217,7 +222,7 @@ body {
 }
 
 .container {
-  max-w: 1200px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -238,11 +243,12 @@ body {
 
 .concept-card p {
   font-size: 18px;
-  color: var(--color-text-muted);
-  max-w: 800px;
+  /* body用高コントラストカラー: 本文読み上げやすさを確保 */
+  color: var(--color-text-body);
+  max-width: 800px;
   margin: 0 auto;
-  line-height: 1.8;
-  font-weight: 300;
+  line-height: 1.85;
+  font-weight: 400;
 }
 
 .section-title {
@@ -252,10 +258,13 @@ body {
 }
 
 .section-subtitle {
-  font-size: 16px;
-  color: var(--color-text-muted);
-  max-w: 600px;
+  font-size: 17px;
+  /* body用高コントラストカラー */
+  color: var(--color-text-body);
+  max-width: 600px;
   margin: 0 auto 50px auto;
+  line-height: 1.7;
+  font-weight: 400;
 }
 
 .feature-grid {
@@ -281,10 +290,11 @@ body {
 }
 
 .feature-card p {
-  color: var(--color-text-muted);
+  /* body用高コントラストカラー */
+  color: var(--color-text-body);
   font-size: 15px;
-  font-weight: 300;
-  line-height: 1.6;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 /* 8. インタラクティブ・シミュレータ */
@@ -376,7 +386,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  max-w: 500px;
+  max-width: 500px;
   margin: 0 auto;
 }
 
@@ -411,7 +421,7 @@ body {
 .diagnosis-result p {
   font-size: 16px;
   color: var(--color-text-muted);
-  max-w: 600px;
+  max-width: 600px;
   margin: 0 auto 25px auto;
   line-height: 1.7;
 }
@@ -485,9 +495,11 @@ body {
 }
 
 .step-item p {
-  color: var(--color-text-muted);
+  /* body用高コントラストカラー */
+  color: var(--color-text-body);
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
 .promise-list {
@@ -502,9 +514,10 @@ body {
   position: relative;
   padding-left: 35px;
   font-size: 15px;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  font-weight: 300;
+  /* body用高コントラストカラー */
+  color: var(--color-text-body);
+  line-height: 1.65;
+  font-weight: 400;
 }
 
 .promise-icon {
@@ -536,9 +549,11 @@ body {
 }
 
 .cta-bottom-card p {
-  font-size: 16px;
-  color: var(--color-text-muted);
+  font-size: 17px;
+  /* body用高コントラストカラー */
+  color: var(--color-text-body);
   margin-bottom: 35px;
+  font-weight: 400;
 }
 
 /* 12. フッター */
@@ -721,3 +736,165 @@ body {
   50% { transform: translate(-50%, -8px); }
   100% { transform: translate(-50%, 0); }
 }
+
+/* ===== 提案③ 言語切り替えトグル ===== */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-neon-cyan);
+  border: 1px solid rgba(0, 242, 254, 0.35);
+  background: rgba(0, 242, 254, 0.05);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-lang:hover {
+  background: rgba(0, 242, 254, 0.15);
+  border-color: var(--color-neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+}
+
+/* ===== ヒーロー サブCTA（アウトライン） ===== */
+.btn-outline-hero {
+  background: transparent;
+  border: 1.5px solid rgba(255, 83, 183, 0.45);
+  color: var(--color-text-main);
+  font-size: 15px;
+  padding: 14px 32px;
+  border-radius: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-hero:hover {
+  border-color: var(--color-neon-pink);
+  background: rgba(255, 83, 183, 0.08);
+  box-shadow: 0 0 20px rgba(255, 83, 183, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ヒーローアクション — 縦並びに変更 */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ===== ① 感情カード保存エリア (シミュレータ) ===== */
+.card-export-area {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(255, 83, 183, 0.06);
+  border: 1px solid rgba(255, 83, 183, 0.2);
+  border-radius: 16px;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.card-export-hint {
+  font-size: 13px;
+  color: var(--color-neon-pink);
+  margin-bottom: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.card-export-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-neon-save {
+  background: linear-gradient(135deg, var(--color-neon-pink) 0%, var(--color-neon-purple) 100%);
+  color: white;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 12px rgba(255, 83, 183, 0.3);
+}
+
+.btn-neon-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(255, 83, 183, 0.55);
+}
+
+.btn-share-x {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-text-main);
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-share-x:hover {
+  background: rgba(29, 155, 240, 0.15);
+  border-color: rgba(29, 155, 240, 0.6);
+  color: #1d9bf0;
+  transform: translateY(-2px);
+}
+
+/* ===== ② 診断カード共有エリア ===== */
+.diag-share-area {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: rgba(255, 83, 183, 0.05);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 83, 183, 0.15);
+}
+
+/* ===== レスポンシブ: モバイル追加 ===== */
+@media (max-width: 767px) {
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .btn-lang {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .btn-outline-hero {
+    font-size: 13px;
+    padding: 12px 24px;
+  }
+
+  .card-export-buttons,
+  .diag-share-area {
+    flex-direction: column;
+  }
+
+  .btn-neon-save,
+  .btn-share-x {
+    width: 100%;
+    text-align: center;
+  }
+}
+
